@@ -16,7 +16,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * 如何为整个项目工程添加配置文件
 * 为项目工程添加`Logger`日志
 * 基于`cron`的`Scheduler`定时任务
-* 如何为编写的API添加Swagger接口文档
+* [如何为编写的API添加Swagger接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
 
 功能点：
 1. 常规的用户注册、登录、登出、身份验证等功能
