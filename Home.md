@@ -1,6 +1,6 @@
 Welcome to the market_monitor wiki!
 
-market_monitor
+### market_monitor
 
 是一个初级`Gopher`练手的小项目，该项目功能简单，主要实现监测币市行情变化预警功能，使用场景如下：
 > 1. 用户登录服务；
