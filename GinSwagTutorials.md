@@ -68,7 +68,7 @@ swag init
 ```
 命令执行完后，会在当前目录下生成`docs/`目录，且该目录下有`doc.go`文件
 
-##### 4. 导入相关依赖并设置访问路由：
+##### 4. 导入相关依赖并设置访问路由
 ``` go
 package main
 import (
@@ -87,3 +87,9 @@ func main() {
 }
 ```
 注：下载会在go mod模式下执行go build时对相关缺失包进行统一下载安装；
+
+##### 5. 访问 swagger 文档
+使用`http://localhost:8000/swagger/index.html`来访问你说创建的文档内容；
+
+
+
