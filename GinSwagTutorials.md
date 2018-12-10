@@ -3,8 +3,8 @@
 在编写完 http api 接口后，为了让客户端开发者能够清晰明白相关接口的调用方式及规则，我们需要写一个专门的接口说明文档，编写这类文档，方式有很多，比如使用 word、markdown 等，甚至还可以使用 postman 导出文件，但这些有一定局限且始终感觉不够专业，于是这里来讲swagger，一种时下较为主流的文档工具;
 
 swagger 在 go 中我找到了两种方案：
-* [go-swagger](github.com/go-swagger/go-swagger)
-* [gin-swagger](github.com/swaggo/gin-swagger)
+* [go-swagger](https://github.com/go-swagger/go-swagger)
+* [gin-swagger](https://github.com/swaggo/gin-swagger)
 
 个人偏向使用：`gin-swagger`，它仅需要在接口处添加相关关键字语法注释即可生成对应接口文档，
 而`go-swagger`看后发现它有一套独立的开发流程，
