@@ -8,7 +8,7 @@ Welcome to the market_monitor wiki!
 > 3. 当触发用户的预警设置时，服务将自动发送提醒邮件通知用户；
 
 ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
-* [基于`go mod`的项目包管理]()
+* [基于`go mod`的项目包管理](https://github.com/JiangInk/market_monitor/wiki/GoModTutorials)
 * 基于`Gin`框架的基本开发流程
 * 基于`JWT`注册、登录等的用户验证流程
 * 数据库`MySQL ORM`的基本使用
