@@ -35,7 +35,7 @@ The commands are:
         verify      verify dependencies have expected content (用于验证依赖项)
         why         explain why packages or modules are needed (用于解析为什么需要依赖包或模块)
 ```
-
+所以，在一开始项目初始化时会用到`go mod init`,而在代码中依赖(`import ...`)时，我们需要`go mod download`,不过一般在执行`go build`时会默认自动去检测是否有需要下载的依赖项，若有会自动下载；
 
 这位老兄写的文章帮了些忙：
 https://tonybai.com/
