@@ -54,6 +54,7 @@ swagger接口的定义大致如下：
 func (ac AuthController) Signup(c *gin.Context) {...}
 ```
 在定义接口传参数据结构时，可参照[`swaggo attribute`](https://github.com/swaggo/swag#attribute)的属性说明;
+
 代码中的定义可参考控制器层`controller/v1`下 swagger 注释内容;
 
 
