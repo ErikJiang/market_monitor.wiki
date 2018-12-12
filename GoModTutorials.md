@@ -35,7 +35,15 @@ The commands are:
         verify      verify dependencies have expected content (用于验证依赖项)
         why         explain why packages or modules are needed (用于解析为什么需要依赖包或模块)
 ```
-所以，在一开始项目初始化时会用到`go mod init`,而在代码中依赖(`import ...`)时，我们需要`go mod download`,不过一般在执行`go build`时会默认自动去检测是否有需要下载的依赖项，若有会自动下载；
+所以，在一开始项目初始化时会用到`go mod init`；
+而在开发中代码有依赖(`import ...`)时，我们需要`go mod download`,
+不过一般在执行`go build`时，将默认去检测是否有需要下载的依赖项，若有会自动下载；
+而当项目中不确定依赖是否还在使用时，可以执行`go mod tidy`,会自动检测无用的依赖项并从`go.mod`中整理清除；
+其余命令目前使用频率较低；
+
+### 3. 关于墙的问题
+
+https://colobu.com/2018/08/27/learn-go-module/
 
 这位老兄写的文章帮了些忙：
 https://tonybai.com/
