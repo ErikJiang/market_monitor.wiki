@@ -53,6 +53,9 @@ The commands are:
 
 由于`golang`源于`Google`，而`Google`在国内无法访问，所以相关的模块的下载是个问题；
 
+* go.mod 中 replace 介绍
+* go proxy 介绍
+
 https://colobu.com/2018/08/27/learn-go-module/
 
 这位老兄写的文章帮了些忙：
