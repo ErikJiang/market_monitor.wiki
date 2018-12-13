@@ -1,10 +1,14 @@
-这里来说说 `go mod` 在项目中的常见使用及注意事项吧~
-本文基于`go v1.11`;
+简单聊聊 `go mod` 在项目中的常见使用及注意事项
 
-### 1. 从新项目的初始化开始
-拿 github 为例，首先需要创建源码库，这里以我的库为例：github.com/JiangInk/market_monitor,
+本文基于`go v1.11`
+
+### 1. 从项目初始化开始
+
+拿 github 为例，首先需要创建一个源码库，这里以本项目为例：github.com/JiangInk/market_monitor
+
 注意：这里的源码库指的是新创建的空白仓库，顶多有个readme.md文件
-先克隆到本地（不必特意在GoPath下执行，本地路径目录随意即可）：
+
+先克隆到本地（不必特意在GOPATH下执行，本地目录随意即可）：
 ```
 git clone https://github.com/JiangInk/market_monitor.git
 ```
@@ -13,12 +17,15 @@ git clone https://github.com/JiangInk/market_monitor.git
 cd market_monitor/
 go mod init github.com/JiangInk/market_monitor
 ```
-此时项目目录中会发现新增一个`go.mod`文件，该文件即所谓包管理文件，其中会记录项目所依赖的包及对应版本，
-类似于`NodeJS`中的`package.json`文件，一般情况，不需要对该文件做任何操作，一切都由`go mod`帮忙处理；
-之所以这么说，需要先了解`go mod`都提供了写什么样的功能。
+这里使用了`go mod init`进行了初始化操作，且此时项目目录中会发现新增了一个`go.mod`文件；
+
+该文件即所谓包管理文件，其中会记录项目所依赖的包及对应版本，类似于`NodeJS`中的`package.json`文件；
+
+一般情况，不需要刻意对该文件做任何维护管理操作，一切都可以由`go mod`帮忙处理，所以`go mod`都提供了些怎样的功能呢？
 
 ### 2. `go mod`提供的功能
-如下是 `go mod` 命令的帮助说明：
+
+如下即是 `go mod` 命令的帮助说明：
 ``` shell
 Usage:
 
@@ -35,13 +42,16 @@ The commands are:
         verify      verify dependencies have expected content (用于验证依赖项)
         why         explain why packages or modules are needed (用于解析为什么需要依赖包或模块)
 ```
-所以，在一开始项目初始化时会用到`go mod init`；
-而在开发中代码有依赖(`import ...`)时，我们需要`go mod download`,
-不过一般在执行`go build`时，将默认去检测是否有需要下载的依赖项，若有会自动下载；
-而当项目中不确定依赖是否还在使用时，可以执行`go mod tidy`,会自动检测无用的依赖项并从`go.mod`中整理清除；
-其余命令目前使用频率较低；
+从上面大致就能够明白：
+* 当开始一个新项目进行初始化时，需要用到`go mod init`；
+* 在开发进行中代码有依赖(`import ...`)且需要下载时，需要执行`go mod download`（注：不过一般在执行`go build`时，将默认检测是否有需要下载的依赖项，若有则会自动下载）；
+* 在项目开发过程中不确定依赖项是否还在使用时，可以执行`go mod tidy`，将无用的依赖项从`go.mod`中整理清除；
 
-### 3. 关于墙的问题
+至于其余命令，在本项目中使用频度较低暂不讲解，有需要自行了解；
+
+### 3. 关于下载的问题
+
+由于`golang`源于`Google`，而`Google`在国内无法访问，所以相关的模块的下载是个问题；
 
 https://colobu.com/2018/08/27/learn-go-module/
 
