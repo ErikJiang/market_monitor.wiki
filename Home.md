@@ -18,6 +18,10 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * 基于`cron`的`Scheduler`定时任务
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
 
+拓展：
+
+* [Windows包管理器Chocolatey介绍](https://chocolatey.org/install)
+
 功能点：
 1. 常规的用户注册、登录、登出、身份验证等功能
 2. 监测市场源选择（用于选择支持监测的交易所，开始仅支持监测gate.io）
