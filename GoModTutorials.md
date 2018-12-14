@@ -53,6 +53,12 @@ The commands are:
 
 由于`golang`源于`Google`，而`Google`在国内无法访问，所以相关的模块的下载是个问题；
 
+1. 设置`go.mod`文件中`replace`属性
+其实大部分模块的源码都能在github上找到，如：
+* cloud.google.com
+* golang.org
+
+
 * go.mod 中 replace 介绍
 * go proxy 介绍
 
