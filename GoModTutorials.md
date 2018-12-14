@@ -53,14 +53,29 @@ The commands are:
 
 由于`golang`源于`Google`，而`Google`在国内无法访问，所以相关的模块的下载是个问题；
 
+如下提供了几种下载问题处理方式：
+
 1. 设置`go.mod`文件中`replace`属性
 其实大部分模块的源码都能在github上找到，如：
 * cloud.google.com
 * golang.org
+我们仅需要将上述下载URL替换为`github`对应的URL，
+这样当遇到类似下载问题时，会自动重定向到`github`的下载URL上；
+``` go
+// go.mod file
+replace (
+	cloud.google.com/go v0.31.0 => github.com/GoogleCloudPlatform/google-cloud-go v0.31.0
+	golang.org/x/sys v0.0.0-20181026203630-95b1ffbd15a5 => github.com/golang/sys v0.0.0-20181026203630-95b1ffbd15a5
+	golang.org/x/text v0.3.0 => github.com/golang/text v0.3.0
+	google.golang.org/appengine v1.2.0 => github.com/golang/appengine v1.2.0
+)
+```
+按照上述方式配置之后，项目的模块依赖项是能够正常下载下来的，但是还是存在一个问题，`go build`时会相当的慢，究其原因发现其构建下载过程并没有在本地生成`replace`相关模块依赖项的缓存，那么如何能够像以前`GOPATH`模式时通过缓存提高编译构建效率呢，是的，我们需要`go proxy`；
 
 
-* go.mod 中 replace 介绍
-* go proxy 介绍
+2. GOPROXY 方案介绍
+[Tony Bai]()
+
 
 https://colobu.com/2018/08/27/learn-go-module/
 
