@@ -79,14 +79,16 @@ GOPROXY 现阶段的两种方案:
 * [Athens](https://github.com/gomods/athens)
 * [goproxy](https://github.com/goproxyio/goproxy)
 
-大致情况是，`goproxy`目前是一个共有的模块代理，可以直接通过设置
+大致情况是，`goproxy`目前是一个公共的模块代理，可以直接通过设置
 环境变量`GOPROXY`为`https://goproxy.io`
 来访问国外的模块资源；
 而`athens`能够提供搭建私有源的模块资源访问服务，
 它通过搭建服务缓存模块资源，从而保证之后下载的效率；
 具体可以通过`Tony Bai`的文章详细了解；
 
-https://colobu.com/2018/08/27/learn-go-module/
+关于`GOPROXY`，本项目可以从`Readme.md`文件可以看出是采用`goroxy`的方式，直接设置环境变量：
+``` go
+export GOPROXY=https://goproxy.io
+```
 
-这位老兄写的文章帮了些忙：
-https://tonybai.com/
+https://colobu.com/2018/08/27/learn-go-module/
