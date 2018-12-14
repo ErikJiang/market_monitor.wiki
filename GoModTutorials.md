@@ -55,7 +55,7 @@ The commands are:
 
 如下提供了几种下载问题处理方式：
 
-1. 设置`go.mod`文件中`replace`属性
+#### (1) 设置`go.mod`文件中`replace`属性
 其实大部分模块的源码都能在github上找到，如：
 * cloud.google.com
 * golang.org
@@ -73,7 +73,7 @@ replace (
 按照上述方式配置之后，项目的模块依赖项是能够正常下载下来的，但是还是存在一个问题，`go build`时会相当的慢，究其原因发现其构建下载过程并没有在本地生成`replace`相关模块依赖项的缓存，那么如何能够像以前`GOPATH`模式时通过缓存提高编译构建效率呢，是的，我们需要`go proxy`；
 
 
-2. GOPROXY 方案介绍
+#### (2) GOPROXY 方案介绍
 [Tony Bai](https://github.com/bigwhite)的文章[《Hello，Go module proxy》](https://tonybai.com/)介绍过，
 GOPROXY 现阶段的两种方案:
 * [Athens](https://github.com/gomods/athens)
