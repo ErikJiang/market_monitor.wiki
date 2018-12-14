@@ -74,8 +74,14 @@ replace (
 
 
 2. GOPROXY 方案介绍
-[Tony Bai]()
+[Tony Bai](https://github.com/bigwhite)的文章[《Hello，Go module proxy》](https://tonybai.com/)介绍过，
+GOPROXY 现阶段的两种方案:
+* [Athens](https://github.com/gomods/athens)
+* [goproxy](https://github.com/goproxyio/goproxy)
 
+大致情况是，`goproxy`目前是一个共有的模块代理，可以直接通过设置`export GOPROXY=https://goproxy.io`来访问国外的模块资源；
+而`athens`能够提供搭建私有源的模块资源访问服务，它通过搭建服务缓存模块资源，从而保证之后下载的效率；
+具体可以通过`Tony Bai`的文章详细了解；
 
 https://colobu.com/2018/08/27/learn-go-module/
 
