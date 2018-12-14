@@ -91,4 +91,3 @@ GOPROXY 现阶段的两种方案:
 export GOPROXY=https://goproxy.io
 ```
 
-https://colobu.com/2018/08/27/learn-go-module/
