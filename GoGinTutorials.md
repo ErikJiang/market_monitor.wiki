@@ -2,6 +2,7 @@
 
 ### 组织项目目录
 
+如下是本项目大致的一个工程目录，基本按照 `MVC` 方式组织项目代码：
 ``` bash
 D:.
 │  .gitignore
@@ -10,76 +11,40 @@ D:.
 │  LICENSE
 │  main.go
 │  README.md
-│
-├─config
+├─config # 配置相关
 │      config.yaml
 │      default.conf.go
-│
-├─controller
+├─controller # 控制器层接口代码
 │  └─v1
-│          auth.go
-│          task.go
-│          user.go
-│
-├─docs
+├─docs # swagger 文档生成内容
 │  │  docs.go
-│  │
 │  └─swagger
 │          swagger.json
 │          swagger.yaml
-│
-├─extend
-│  ├─api
-│  │      gateio.go
-│  │
-│  ├─code
-│  │      code.go
-│  │
-│  ├─email
-│  │      email.go
-│  │
+├─extend # 扩展依赖内容
 │  ├─jwt
 │  │      jwt.go
-│  │
-│  ├─logger
-│  │      logger.go
-│  │
-│  ├─redis
-│  │      redis.go
-│  │
 │  ├─utils
 │  │      utils.go
-│  │
 │  └─validator
 │          validator.go
-│
-├─middleware
+├─middleware # 中间件
 │      jwtAuth.go
-│
-├─models
+├─models # 数据模型层
 │      dbSetup.go
 │      task.go
 │      user.go
-│
-├─public
-│  │
-│  └─upload
-│      └─img
-│
-├─router
+├─public # 放置静态文件
+├─router # 路由信息
 │      router.go
-│
-├─schedule
+├─schedule # 定时任务
 │      gateio.go
 │      setup.go
-│
-├─service
+├─service # 服务层
 │      auth.go
 │      task.go
-│      upload.go
 │      user.go
-│
-└─templates
+└─templates # 模板目录
         email.html
 ```
 
