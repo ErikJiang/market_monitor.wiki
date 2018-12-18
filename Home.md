@@ -9,7 +9,8 @@ Welcome to the market_monitor wiki!
 
 ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [基于`go mod`的项目包管理](https://github.com/JiangInk/market_monitor/wiki/GoModTutorials)
-* [基于`Gin`框架的基本开发](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
+* [基于`Gin`框架的基本开发 todo](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
+* 跨域问题的处理
 * 基于`JWT`注册、登录等的用户验证流程
 * 数据库`MySQL ORM`的基本使用
 * 缓存数据库`Redis`的基本使用
@@ -17,7 +18,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * 为项目工程添加`Logger`日志
 * 基于`cron`的`Scheduler`定时任务
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
-
+* [如何使服务平滑重启 todo](https://github.com/JiangInk/market_monitor/wiki/ZeroDowntimeRestatTutorials)
 拓展：
 
 * [Windows包管理器Chocolatey介绍](https://chocolatey.org/install)
