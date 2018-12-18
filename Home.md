@@ -11,12 +11,12 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [基于`go mod`的项目包管理](https://github.com/JiangInk/market_monitor/wiki/GoModTutorials)
 * [基于`Gin`框架的基本开发 todo](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
 * [Gin 服务跨域问题的处理 todo](https://github.com/JiangInk/market_monitor/wiki/GinCORSTutorials)
-* 基于`JWT`注册、登录等的用户验证流程
-* 数据库`MySQL ORM`的基本使用
-* 缓存数据库`Redis`的基本使用
-* 如何为整个项目工程添加配置文件
-* 为项目工程添加`Logger`日志
-* 基于`cron`的`Scheduler`定时任务
+* [基于`JWT`注册、登录等验证流程 todo](https://github.com/JiangInk/market_monitor/wiki/JwtTutorials)
+* [数据库`MySQL ORM`的基本使用 todo](https://github.com/JiangInk/market_monitor/wiki/GORMTutorials)
+* [缓存数据库`Redis`的基本使用 todo](https://github.com/JiangInk/market_monitor/wiki/RedisTutorials)
+* [为项目工程添加配置文件 todo](https://github.com/JiangInk/market_monitor/wiki/ConfigTutorials)
+* [在项目中添加日志 todo](https://github.com/JiangInk/market_monitor/wiki/LoggerTutorials)
+* [基于`cron`的`Scheduler`定时任务 todo](https://github.com/JiangInk/market_monitor/wiki/CronTutorials)
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
 * [如何使服务平滑重启 todo](https://github.com/JiangInk/market_monitor/wiki/ZeroDowntimeRestatTutorials)
 
