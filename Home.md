@@ -9,7 +9,7 @@ Welcome to the market_monitor wiki!
 
 ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [基于`go mod`的项目包管理](https://github.com/JiangInk/market_monitor/wiki/GoModTutorials)
-* [基于`Gin`框架的基本开发 todo](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
+* [`Gin`框架的基本开发说明 todo](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
 * [Gin 服务跨域问题的处理 todo](https://github.com/JiangInk/market_monitor/wiki/GinCORSTutorials)
 * [基于`JWT`注册、登录等验证流程 todo](https://github.com/JiangInk/market_monitor/wiki/JwtTutorials)
 * [数据库`MySQL ORM`的基本使用 todo](https://github.com/JiangInk/market_monitor/wiki/GORMTutorials)
