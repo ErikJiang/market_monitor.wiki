@@ -51,16 +51,19 @@ D:.
 
 这里仅介绍一些开发过程需要注意的点，详细的使用说明文档可以看 gin 项目的 [readme](https://github.com/gin-gonic/gin#contents)，这里不做复述；
 
-### 路由分组
+### 路由如何分组？
 
-### 中间件
+### 如何编写中间件？
 
-### 请求参数
+### 不同类型请求参数怎么处理？
 * 路由参数 router param
 * 查询参数 query param
 * 请求体参数 body param
 * form表单参数及文件上传
 
-### 参数验证
+### 有没有更高效的参数验证方式？
 
+v1 to v2
+
+https://juejin.im/post/5b30d5136fb9a00e6f660533
 ....
