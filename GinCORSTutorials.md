@@ -10,6 +10,9 @@ import "github.com/gin-contrib/cors"
 ...
 ```
 ### 然后，在路由配置中使用cors中间件：
+
+例如：
+
 ``` go
 package main
 
@@ -41,3 +44,7 @@ func main() {
 	router.Run()
 }
 ```
+
+项目中的具体使用及配置请参照：
+* [router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
+* [config.yaml](https://github.com/JiangInk/market_monitor/blob/master/config/config.yaml)
