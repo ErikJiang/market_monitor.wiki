@@ -49,7 +49,7 @@ D:.
         email.html
 ```
 
-这里仅介绍一些开发过程需要注意的点，详细的使用说明文档可以看[gin readme](https://github.com/gin-gonic/gin)，这里不做复述；
+这里仅介绍一些开发过程需要注意的点，详细的使用说明文档可以看 gin 项目的 [readme](https://github.com/gin-gonic/gin#contents)，这里不做复述；
 
 ### 路由分组
 
