@@ -211,7 +211,12 @@ func main() {
 
 ### 是否有优雅的参数验证方式？
 Gin 提供了一种更优雅的方式用于请求参数的验证判断，
-通过定义结构体模型并添加验证语法的注解标签实现对参数的验证
+通过定义结构体模型并添加验证语法的注解标签即可实现对参数的验证；
+Gin 默认使用 `go-playground/validator` 的 v8 版本进行验证处理，同时也提供[升级到 v9](https://github.com/go-playground/validator/tree/v9/_examples/gin-upgrading-overriding) 的方式;
+
+具体如何实现模型绑定及验证请看: [Model binding and validation](https://github.com/gin-gonic/gin#model-binding-and-validation)
+
+
 v1 to v2
 
 https://juejin.im/post/5b30d5136fb9a00e6f660533
