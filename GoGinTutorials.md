@@ -109,6 +109,8 @@ func main() {
     router.Run(":8000")
 }
 ```
+本项目中间件见：[middleware](https://github.com/JiangInk/market_monitor/tree/master/middleware)
+中间件调用处见路由：[router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
 
 ### 不同类型请求参数怎么处理？
 * 路由参数 router param
