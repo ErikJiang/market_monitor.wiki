@@ -76,6 +76,39 @@ func main() {
 本项目路由见：[router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
 
 ### 如何编写中间件？
+编写一个中间件的大体结构如下：
+``` go
+// demoMiddle.go 创建中间件
+func DemoMiddle() gin.HandlerFunc {
+	return func(c *gin.Context) {
+                ...
+		// 获取 Authorization token 值
+		token := c.Request.Header.Get("Authorization")
+		if token == "" {
+			c.JSON(http.StatusBadRequest, gin.H{
+		            "code": 4010001,
+		            "msg":  "authorization param not found",
+	                })
+			c.Abort()
+			return
+		}
+                ...
+		c.Next()
+	}
+}
+
+// main.go 调用中间件
+func main() {
+    router := gin.Default()
+    v1 := router.Group("/v1")
+    v1.Use(middleware.DemoMiddle())                   // 使用 DemoMiddle 中间件
+    {
+        v1.POST("/submit", submitEndpoint)            // 路由分组，地址为：/v1/submit
+        v1.POST("/read", readEndpoint)                // 路由分组，地址为：/v1/read
+    }
+    router.Run(":8000")
+}
+```
 
 ### 不同类型请求参数怎么处理？
 * 路由参数 router param
