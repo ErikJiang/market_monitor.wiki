@@ -219,3 +219,4 @@ Gin 默认使用 `go-playground/validator` 的 v8 版本进行验证处理，同
 项目中`validator`验证请参考控制器层：[task.go](https://github.com/JiangInk/market_monitor/blob/master/controller/v1/task.go)
 
 ---
+未完待续 ...
