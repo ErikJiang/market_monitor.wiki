@@ -114,10 +114,81 @@ func main() {
 中间件调用处见路由：[router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
 
 ### 不同类型请求参数怎么处理？
-* 路由参数 router param
-* 查询参数 query param
-* 请求体参数 body param
-* form表单参数及文件上传
+* `Path`参数
+``` go
+func main() {
+	router := gin.Default()
+
+	// 该路由会匹配 /user/john 但像 /user/ 或 /user 这样的路由不会被匹配
+	router.GET("/user/:name", func(c *gin.Context) {
+		name := c.Param("name")
+		c.String(http.StatusOK, "Hello %s", name)
+	})
+
+	// 然而，如下路由会匹配 /user/john/ 以及 /user/john/send
+	// If no other routers match /user/john, it will redirect to /user/john/
+	router.GET("/user/:name/*action", func(c *gin.Context) {
+		name := c.Param("name")
+		action := c.Param("action")
+		message := name + " is " + action
+		c.String(http.StatusOK, message)
+	})
+
+	router.Run(":8080")
+}
+```
+* QueryString 参数
+```
+func main() {
+	router := gin.Default()
+	// url:  /welcome?firstname=Jane&lastname=Doe
+	router.GET("/welcome", func(c *gin.Context) {
+		firstname := c.DefaultQuery("firstname", "Guest") // c.DefaultQuery() 会在未获取到值时，设置一个默认值"Guest"
+		lastname := c.Query("lastname") // c.Query() 是 c.Request.URL.Query().Get() 的简便写法
+		c.String(http.StatusOK, "Hello %s %s", firstname, lastname)
+	})
+	router.Run(":8080")
+}
+```
+* Multipart/Urlencoded Form表单参数
+``` go
+func main() {
+	router := gin.Default()
+
+	router.POST("/form_post", func(c *gin.Context) {
+		message := c.PostForm("message")
+		nick := c.DefaultPostForm("nick", "anonymous")
+
+		c.JSON(200, gin.H{
+			"status":  "posted",
+			"message": message,
+			"nick":    nick,
+		})
+	})
+	router.Run(":8080")
+}
+```
+* query + post form参数
+``` go
+// POST /post?id=1234&page=1 HTTP/1.1
+// Content-Type: application/x-www-form-urlencoded
+// 
+// name=manu&message=this_is_great
+func main() {
+	router := gin.Default()
+
+	router.POST("/post", func(c *gin.Context) {
+
+		id := c.Query("id")
+		page := c.DefaultQuery("page", "0")
+		name := c.PostForm("name")
+		message := c.PostForm("message")
+
+		fmt.Printf("id: %s; page: %s; name: %s; message: %s", id, page, name, message)
+	})
+	router.Run(":8080")
+}
+```
 
 ### 有没有更高效的参数验证方式？
 
