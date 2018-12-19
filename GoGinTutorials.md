@@ -51,7 +51,29 @@ D:.
 
 这里仅介绍一些开发过程需要注意的点，详细的使用说明文档可以看 gin 项目的 [readme](https://github.com/gin-gonic/gin#contents)，这里不做复述；
 
-### 路由如何分组？
+### 路由如何分组管理？
+gin 提供了路由分组的功能，方便路由的管理维护
+``` go
+func main() {
+    router := gin.Default()
+    // 通过 router.Group() 对路由进行分组管理
+    v1 := router.Group("/v1")                     
+    {
+        v1.POST("/login", loginEndpoint)              // 路由分组，地址为：/v1/login
+        v1.POST("/submit", submitEndpoint)            // 路由分组，地址为：/v1/submit
+        v1.POST("/read", readEndpoint)                // 路由分组，地址为：/v1/read
+    }
+
+    v2 := router.Group("/v2")
+    {
+        v2.POST("/login", loginEndpoint)        // 路由分组，地址为：/v2/login
+        v2.POST("/submit", submitEndpoint)      // 路由分组，地址为：/v2/submit
+        v2.POST("/read", readEndpoint)          // 路由分组，地址为：/v2/read
+    }
+    router.Run(":8000")
+}
+```
+本项目路由见：[router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
 
 ### 如何编写中间件？
 
