@@ -50,7 +50,7 @@ func Setup() {
 #### 创建表模型
 gorm 中使用结构体加字段注解的方式定义数据库表模型；
 
-想了解具体详细的注解标签说明，可查看文档[struct-tags](http://gorm.io/docs/models.html#Struct-tags)一节；
+想了解具体详细的注解标签说明，可查看文档 [`struct-tags`](http://gorm.io/docs/models.html#Struct-tags) 一节；
 
 ``` go
 type User struct {
@@ -66,5 +66,58 @@ type User struct {
 #### 基本 CRUD 操作
 
 ``` go
+# 1. 创建
+user := User{UserName: "Test", Password: "13579", Email: "test@demo.com"}
+DB.Create(&user)
 
+# 2. 查询
+// 通过主键顺序查询第一条记录
+db.First(&user)
+// 通过名称条件进行查询
+db.Where("name = ?", "jinzhu").First(&user)
+
+// 过去一条记录，没有特定的排序要求
+db.Take(&user)
+
+// 获取主键顺序最后一条记录
+db.Last(&user)
+
+// 获取所有的记录
+db.Find(&users)
+// 不等条件查询
+db.Where("name <> ?", "jinzhu").Find(&users)
+// IN 条件查询
+db.Where("name in (?)", []string{"jinzhu", "jinzhu 2"}).Find(&users)
+// LIKE 模糊匹配条件查询
+db.Where("name LIKE ?", "%jin%").Find(&users)
+// AND 条件查询
+db.Where("name = ? AND age >= ?", "jinzhu", "22").Find(&users)
+
+// 获取主键为10的记录
+db.First(&user, 10)
+
+# 3. 更新
+// 更新单个属性
+db.Model(&user).Update("name", "hello")
+//// UPDATE users SET name='hello', updated_at='2013-11-17 21:34:10' WHERE id=111;
+
+// 结合查询条件更新单个属性
+db.Model(&user).Where("active = ?", true).Update("name", "hello")
+//// UPDATE users SET name='hello', updated_at='2013-11-17 21:34:10' WHERE id=111 AND active=true;
+
+// 使用 map 更新单个属性
+db.Model(&user).Updates(map[string]interface{}{"name": "hello", "age": 18, "actived": false})
+
+# 4. 删除
+// 按照条件批量删除
+db.Where("email LIKE ?", "%jinzhu%").Delete(Email{})
+db.Delete(Email{}, "email LIKE ?", "%jinzhu%")
+
+// 软删除，仅仅更新 deleted_at 字段
+db.Where("age = ?", 20).Delete(&User{})
+//// UPDATE users SET deleted_at="2013-10-29 10:23" WHERE age = 20;
+
+// 物理删除
+db.Unscoped().Delete(&order)
+//// DELETE FROM orders WHERE id=10;
 ```
