@@ -2,6 +2,8 @@
 
 在本项目中使用 [`redigo`](github.com/gomodule/redigo/redis)
 
+本项目相关代码见 [redis.go](https://github.com/JiangInk/market_monitor/blob/master/extend/redis/redis.go)
+
 #### 创建连接
 
 ``` go
