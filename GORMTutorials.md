@@ -1,6 +1,6 @@
 ### 数据库 ORM 的使用
 
-本项目使用[`gorm`](github.com/jinzhu/gorm)作为ORM对`MySQL`数据库进行操作
+本项目使用[`gorm`](https://github.com/jinzhu/gorm)作为ORM对`MySQL`数据库进行操作
 
 #### 创建数据库连接
 
@@ -48,9 +48,19 @@ func Setup() {
 ```
 
 #### 创建表模型
+gorm 中使用结构体加字段注解的方式定义数据库表模型；
+
+想了解具体详细的注解标签说明，可查看文档[struct-tags](http://gorm.io/docs/models.html#Struct-tags)一节；
 
 ``` go
-
+type User struct {
+	gorm.Model
+	UserName	string	`gorm:"column:name;type:varchar(100);unique_index;default:null"`
+	Password	string	`gorm:"column:password;type:varchar(100);default:null"`
+	Email		string	`gorm:"column:email;type:varchar(100);unique_index;default:null"`
+	Avatar		string	`gorm:"column:avatar;type:varchar(100);default:null"`
+	Status		string	`sql:"type:ENUM('ENABLE', 'DISABLE')"`
+}
 ```
 
 #### 基本 CRUD 操作
