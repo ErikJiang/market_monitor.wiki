@@ -1,6 +1,8 @@
-### 数据库 ORM 的使用
+### 数据库 ORM 的基本使用
 
 本项目使用[`gorm`](https://github.com/jinzhu/gorm)作为ORM对`MySQL`数据库进行操作
+
+* [GORM 详细文档](http://gorm.io/zh_CN/docs/)
 
 #### 创建数据库连接
 
