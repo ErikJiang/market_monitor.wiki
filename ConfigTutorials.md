@@ -10,8 +10,10 @@
 
 
 #### 首先，编写一个简单的`YAML`配置
+
 ``` yaml
 // config/config.yaml 配置文件
+
 # 服务基本配置
 server:
   runMode: debug
@@ -32,12 +34,13 @@ server:
 
 ``` go
 // 文件名：default.config.go
+
 // server 服务基本配置结构
 type server struct {
-	RunMode		    string	    `mapstructure:"runMode"`
-	Port		    int		    `mapstructure:"port"`
-	JWTSecret	    string	    `mapstructure:"jwtSecret"`
-	JWTExpire	    int		    `mapstructure:"jwtExpire"`
+	RunMode         string              `mapstructure:"runMode"`
+	Port            int		    `mapstructure:"port"`
+	JWTSecret       string              `mapstructure:"jwtSecret"`
+	JWTExpire       int		    `mapstructure:"jwtExpire"`
 	PrefixUrl       string              `mapstructure:"PrefixUrl"`
 	StaticRootPath  string              `mapstructure:"staticRootPath"`
 	UploadImagePath string              `mapstructure:"uploadImagePath"`
@@ -45,7 +48,8 @@ type server struct {
 	UploadLimit     float64             `mapstructure:"uploadLimit"`
 }
 ```
-这里可以看到使用了注解标签`mapstructure`，它可用于建立`配置属性`与`结构体成员属性`间的关联关系；
+这里可以看到使用了注解标签`mapstructure`，
+它可用于建立`配置属性`与`结构体成员属性`间的关联关系；
 
 #### 最后，对配置进行读取
 
