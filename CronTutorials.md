@@ -11,21 +11,27 @@
 #### 简单实例
 
 ``` go
-package schedule
+package main
 
 import (
 	"github.com/robfig/cron"
 	"github.com/rs/zerolog/log"
 )
 
-func Setup() {
-	log.Info().Msg("enter schedule setup")
-
+func main() {
 	c := cron.New()
 	c.AddFunc("0 */1 * * * *", func() {
 		log.Debug().Msg("Run Task ...")
 	})
-
 	c.Start()
 }
 ```
+
+Field name   | Mandatory? | Allowed values  | Allowed special characters
+----------   | ---------- | --------------  | --------------------------
+Seconds      | Yes        | 0-59            | * / , -
+Minutes      | Yes        | 0-59            | * / , -
+Hours        | Yes        | 0-23            | * / , -
+Day of month | Yes        | 1-31            | * / , - ?
+Month        | Yes        | 1-12 or JAN-DEC | * / , -
+Day of week  | Yes        | 0-6 or SUN-SAT  | * / , - ?
