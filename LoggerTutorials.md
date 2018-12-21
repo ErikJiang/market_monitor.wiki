@@ -40,3 +40,5 @@ func Setup() {
 	}
 }
 ```
+
+完整代码：[logger.go](https://github.com/JiangInk/market_monitor/blob/master/extend/logger/logger.go)
