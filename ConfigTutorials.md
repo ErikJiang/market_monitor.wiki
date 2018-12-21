@@ -74,3 +74,6 @@ func Setup() {
 	viper.UnmarshalKey("server", ServerConf)
 }
 ```
+
+配置文件见：[config.yaml](https://github.com/JiangInk/market_monitor/blob/master/config/config.yaml)
+配置解析代码见：[default.conf.go](https://github.com/JiangInk/market_monitor/blob/master/config/default.conf.go)
