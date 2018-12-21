@@ -26,12 +26,17 @@ func main() {
 	c.Start()
 }
 ```
+#### Cron表达式格式说明
 
-Field name   | Mandatory? | Allowed values  | Allowed special characters
-----------   | ---------- | --------------  | --------------------------
+字段名称   | 是否强制 | 被允许的值范围  | 被允许的特殊字符
+----------   | ---------- | --------------  | -------------------
 Seconds      | Yes        | 0-59            | * / , -
 Minutes      | Yes        | 0-59            | * / , -
 Hours        | Yes        | 0-23            | * / , -
 Day of month | Yes        | 1-31            | * / , - ?
 Month        | Yes        | 1-12 or JAN-DEC | * / , -
 Day of week  | Yes        | 0-6 or SUN-SAT  | * / , - ?
+
+
+* 具体文档见: [cron docs](https://godoc.org/github.com/robfig/cron)
+* 代码见: [schedule/](https://github.com/JiangInk/market_monitor/tree/master/schedule)
