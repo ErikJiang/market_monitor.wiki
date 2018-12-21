@@ -14,7 +14,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [基于`JWT`注册、登录等验证流程](https://github.com/JiangInk/market_monitor/wiki/JwtTutorials)
 * [数据库`MySQL ORM`的基本使用](https://github.com/JiangInk/market_monitor/wiki/GORMTutorials)
 * [缓存数据库`Redis`的基本使用](https://github.com/JiangInk/market_monitor/wiki/RedisTutorials)
-* [为项目工程添加配置文件 todo](https://github.com/JiangInk/market_monitor/wiki/ConfigTutorials)
+* [为项目工程添加配置文件](https://github.com/JiangInk/market_monitor/wiki/ConfigTutorials)
 * [在项目中添加日志 todo](https://github.com/JiangInk/market_monitor/wiki/LoggerTutorials)
 * [基于`cron`的`Scheduler`定时任务 todo](https://github.com/JiangInk/market_monitor/wiki/CronTutorials)
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
