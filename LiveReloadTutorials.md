@@ -10,4 +10,7 @@
 
 以上的很久没人维护了，realize 情况看起来要好些，呃，但是其使用说明及配置难懂让人诟病 ...
 
-《[Gracefully Restarting a Go Program Without Downtime](https://gravitational.com/blog/golang-ssh-bastion-graceful-restarts/)》
+下面这篇介绍了使用 unix 信号及`server.shutdown`, go 源码实现无停机重启功能： 
+[Gracefully Restarting a Go Program Without Downtime](https://gravitational.com/blog/golang-ssh-bastion-graceful-restarts/)
+
+facebook 的方案也可以尝试：[grace](https://github.com/facebookgo/grace)
