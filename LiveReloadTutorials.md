@@ -8,4 +8,6 @@
 
 * [fresh](https://github.com/gravityblast/fresh)
 
-以上的很久没人维护了，realize 情况看起来要好些 ...
+以上的很久没人维护了，realize 情况看起来要好些，呃，但是其使用说明及配置难懂让人诟病 ...
+
+《[Gracefully Restarting a Go Program Without Downtime](https://gravitational.com/blog/golang-ssh-bastion-graceful-restarts/)》
