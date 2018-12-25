@@ -2,6 +2,8 @@
 
 * [realize](https://github.com/oxequa/realize) 
 
+* [endless](https://github.com/fvbock/endless)
+
 * [gin](https://github.com/codegangsta/gin)
 
 * [fresh](https://github.com/gravityblast/fresh)
