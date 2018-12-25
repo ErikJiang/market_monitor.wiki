@@ -18,7 +18,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [在项目中添加日志](https://github.com/JiangInk/market_monitor/wiki/LoggerTutorials)
 * [基于`cron`的`Scheduler`定时任务](https://github.com/JiangInk/market_monitor/wiki/CronTutorials)
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
-* [如何使服务平滑重启 todo](https://github.com/JiangInk/market_monitor/wiki/ZeroDowntimeRestatTutorials)
+* [如何使服务平滑重启](https://github.com/JiangInk/market_monitor/wiki/LiveReloadTutorials)
 
 拓展：
 
