@@ -12,7 +12,7 @@
 
 * [Gracefully Restarting a Go Program Without Downtime](https://gravitational.com/blog/golang-ssh-bastion-graceful-restarts/)
 
-这篇介绍了使用 unix 信号及`server.shutdown`, go 源码实现无停机重启功能，可以看看；
+这篇介绍了`Teleport`使用 unix 信号实现无停机重启功能，可以看看；
 
 * facebook 的方案可以看看：[grace](https://github.com/facebookgo/grace)
 
