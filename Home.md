@@ -23,7 +23,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 拓展：
 
 * [Windows包管理器Chocolatey介绍](https://chocolatey.org/install)
-* 关于docker部署方面...
+* [Docker 部署](https://github.com/JiangInk/market_monitor/wiki/DockerDeployTutorials)
 
 功能点：
 1. 常规的用户注册、登录、登出、身份验证等功能
