@@ -50,6 +50,8 @@ docker build -t monitor .
 ```
 
 构建成功，查看镜像列表：
+
+发现多了一个`monitor`镜像
 ``` bash
 $ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
