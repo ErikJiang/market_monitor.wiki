@@ -48,3 +48,11 @@ ENTRYPOINT [ "/go/bin/monitor" ]
 # 指定镜像名为 monitor
 docker build -t monitor .
 ```
+
+构建成功，查看镜像列表：
+``` bash
+$ docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+monitor             latest              3cce1a5a8514        12 minutes ago      39.9MB
+golang              1.11.1-alpine       95ec94706ff6        3 months ago        310MB
+```
