@@ -42,3 +42,9 @@ EXPOSE 8000
 ENTRYPOINT [ "/go/bin/monitor" ]
 
 ```
+
+接着，构建docker镜像
+```
+# 指定镜像名为 monitor
+docker build -t monitor .
+```
