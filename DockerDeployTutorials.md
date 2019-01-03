@@ -84,6 +84,19 @@ golang              1.11.1-alpine       95ec94706ff6        3 months ago        
 docker run -p 8000:8000 monitor
 ```
 
+mysql 镜像
+
+拉取镜像
+``` bash
+$ docker pull mysql
+```
+
+创建并运行mysql容器
+
+注意查看本地3306是否被占用，这里使用3307端口
+``` bash
+docker run --name mysql -p 3307:3307 -e MYSQL_ROOT_PASSWORD=rootroot -d mysql
+```
 
 // todo
 
