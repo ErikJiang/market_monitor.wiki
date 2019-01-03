@@ -100,4 +100,6 @@ docker run --name mysql -p 3307:3307 -e MYSQL_ROOT_PASSWORD=123456 -d mysql
 
 // todo
 
+* [customize your mysql database in docker](https://medium.com/@lvthillo/customize-your-mysql-database-in-docker-723ffd59d8fb)
+
 * [create the smallest and secured golang docker image based on scratch](https://medium.com/@chemidy/create-the-smallest-and-secured-golang-docker-image-based-on-scratch-4752223b7324)
