@@ -1,6 +1,6 @@
 ### docker 部署
 
-我们这里采用`vendor/`的方式解决依赖包的问题，之前使用`go mod download`始终存在问题，故暂时放弃，择日再研究原因；
+我们这里采用`vendor`的方式解决依赖包的问题，之前使用`go mod download`始终存在问题且下载速度不理想，故暂时放弃，择日再研究原因；
 
 采用`vendor/`的话，我们需要首先生成对应的依赖，使用命令：`go mod vendor`；
 
@@ -57,6 +57,11 @@ $ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 monitor             latest              3cce1a5a8514        12 minutes ago      39.9MB
 golang              1.11.1-alpine       95ec94706ff6        3 months ago        310MB
+```
+
+运行 docker
+``` bash
+docker run -p 8000:8000 monitor
 ```
 
 
