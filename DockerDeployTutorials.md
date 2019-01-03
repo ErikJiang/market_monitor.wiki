@@ -4,7 +4,7 @@
 
 采用`vendor/`的话，我们需要首先生成对应的依赖，使用命令：`go mod vendor`；
 
-其次，需要执行编译的方式，关键在`GOFLAGS=-mod=vendor`，指定在编译时牵制查看`vendor/`目录
+其次，在执行编译时，需要添加`GOFLAGS=-mod=vendor`，来指定在编译时需要强制查看`vendor/`目录；
 
 最后，dockerfile内容：
 ``` dockerfile
@@ -61,6 +61,8 @@ ENTRYPOINT [ "/monitor" ]
 
 ```
 
+在构建镜像前，为了保证效率，我们最好配置一个国内的镜像地址，我使用的是阿里云的镜像加速器地址；
+
 接着，构建docker镜像
 ```
 # 指定镜像名为 monitor
@@ -73,7 +75,7 @@ docker build -t monitor .
 ``` bash
 $ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
-monitor             latest              3cce1a5a8514        12 minutes ago      39.9MB
+monitor             latest              3cce1a5a8514        12 minutes ago      34.6MB
 golang              1.11.1-alpine       95ec94706ff6        3 months ago        310MB
 ```
 
@@ -83,6 +85,6 @@ docker run -p 8000:8000 monitor
 ```
 
 
-// 妈蛋，有问题 。。。。
+// todo
 
 * [create the smallest and secured golang docker image based on scratch](https://medium.com/@chemidy/create-the-smallest-and-secured-golang-docker-image-based-on-scratch-4752223b7324)
