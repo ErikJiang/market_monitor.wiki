@@ -81,7 +81,7 @@ golang              1.11.1-alpine       95ec94706ff6        3 months ago        
 
 运行 docker
 ``` bash
-docker run -p 8000:8000 monitor
+docker run -p 8000:8000 monitor -d monitor
 ```
 
 mysql 镜像
