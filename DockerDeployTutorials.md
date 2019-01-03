@@ -95,7 +95,7 @@ $ docker pull mysql
 
 注意查看本地3306是否被占用，这里使用3307端口
 ``` bash
-docker run --name mysql -p 3307:3307 -e MYSQL_ROOT_PASSWORD=1234567 -d mysql
+docker run --name mysql -p 3307:3307 -e MYSQL_ROOT_PASSWORD=123456 -d mysql
 ```
 
 // todo
