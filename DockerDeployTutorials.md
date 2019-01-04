@@ -12,9 +12,13 @@ $ docker pull mysql
 
 创建并运行mysql容器
 
-注意查看本地3306是否被占用，这里使用3307端口
+这里采用本地磁盘挂载日志、配置、数据，故需要先创建对应挂在目录，（我的环境为windows10）：
+* D:/mysql/conf
+* D:/mysql/logs
+* D:/mysql/data
+
 ``` bash
-docker run -p 3306:3306 --name mysql -v $PWD/conf:/etc/mysql/conf.d -v $PWD/logs:/logs -v $PWD/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql
+docker run --name mysql -v D:/mysql/conf:/etc/mysql/conf.d -v D:/mysql/logs:/logs -v D:/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql
 ```
 
 // todo
