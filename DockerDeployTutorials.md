@@ -22,15 +22,22 @@ docker run --name mysql -v D:/mysql/conf:/etc/mysql/conf.d -v D:/mysql/logs:/log
 ```
 
 ##### 进入容器
+``` bash
 docker exec -it mysql bash
+```
 
 ##### 登录mysql
+``` bash
 mysql -u root -p
+```
+``` sql
 ALTER USER 'root'@'localhost' IDENTIFIED BY '123456';
-
+```
 ##### 添加远程登录用户
+``` sql
 CREATE USER 'test'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
 GRANT ALL PRIVILEGES ON *.* TO 'test'@'%';
+```
 
 // todo
 
