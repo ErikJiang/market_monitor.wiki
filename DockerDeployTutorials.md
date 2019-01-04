@@ -1,5 +1,31 @@
 ### docker 部署
 
+#### 1. mysql docker 安装运行操作
+
+
+mysql 镜像
+
+拉取镜像
+``` bash
+$ docker pull mysql
+```
+
+创建并运行mysql容器
+
+注意查看本地3306是否被占用，这里使用3307端口
+``` bash
+docker run --name mysql -p 3307:3307 -e MYSQL_ROOT_PASSWORD=123456 -d mysql
+```
+
+// todo
+
+* [customize your mysql database in docker](https://medium.com/@lvthillo/customize-your-mysql-database-in-docker-723ffd59d8fb)
+
+#### 2. redis docker 安装运行操作
+
+#### 3. 项目 docker 部署实践操作
+
+
 我们这里采用`vendor`的方式解决依赖包的问题，之前使用`go mod download`始终存在问题且下载速度不理想，故暂时放弃，择日再研究原因；
 
 采用`vendor/`的话，我们需要首先生成对应的依赖，使用命令：`go mod vendor`；
@@ -99,6 +125,8 @@ docker run --name mysql -p 3307:3307 -e MYSQL_ROOT_PASSWORD=123456 -d mysql
 ```
 
 // todo
+
+---
 
 * [customize your mysql database in docker](https://medium.com/@lvthillo/customize-your-mysql-database-in-docker-723ffd59d8fb)
 
