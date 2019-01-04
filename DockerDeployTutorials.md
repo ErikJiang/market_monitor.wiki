@@ -3,7 +3,7 @@
 #### 1. mysql docker 安装运行操作
 
 
-mysql 镜像
+mysql 镜像（版本：v8.0.13 MySQL Community Server）
 
 拉取镜像
 ``` bash
@@ -20,6 +20,17 @@ $ docker pull mysql
 ``` bash
 docker run --name mysql -v D:/mysql/conf:/etc/mysql/conf.d -v D:/mysql/logs:/logs -v D:/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql
 ```
+
+##### 进入容器
+docker exec -it mysql bash
+
+##### 登录mysql
+mysql -u root -p
+ALTER USER 'root'@'localhost' IDENTIFIED BY '123456';
+
+##### 添加远程登录用户
+CREATE USER 'test'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
+GRANT ALL PRIVILEGES ON *.* TO 'test'@'%';
 
 // todo
 
