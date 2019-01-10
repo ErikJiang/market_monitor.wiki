@@ -150,7 +150,7 @@ COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 ok，经过如上步骤的操作尝试，会发现虽然服务已运行，但是 mysql、redis 无法正常连接，噢，mysql、redis 容器服务还没有跑起来 ...
 
-是不是有些烦躁，因为 mysql、redis 容器服务的构建还会涉及到一些初始化操作、账号权限配置、密码更改等很多自定义配置，对于一介开发，有些凌乱；
+是不是有些烦躁，因为 mysql、redis 容器服务的构建还会涉及到一些初始化操作、账号权限配置、密码更改等很多自定义设置，对于一介开发，有些凌乱；
 
 但是，别忘了 `docker compose` 容器编排，它将为你解决余下的事情，请见：
 
