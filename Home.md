@@ -19,7 +19,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [基于`cron`的`Scheduler`定时任务](https://github.com/JiangInk/market_monitor/wiki/CronTutorials)
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
 * [如何使服务平滑重启](https://github.com/JiangInk/market_monitor/wiki/LiveReloadTutorials)
-* [构建应用服务 docker 镜像 todo ](https://github.com/JiangInk/market_monitor/wiki/DockerBuildTutorials)
+* [构建应用服务 docker 镜像](https://github.com/JiangInk/market_monitor/wiki/DockerBuildTutorials)
 * [Compose 容器编排部署 todo ](https://github.com/JiangInk/market_monitor/wiki/ComposeDeployTutorials)
 
 拓展：
