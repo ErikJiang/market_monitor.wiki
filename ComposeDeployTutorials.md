@@ -48,3 +48,9 @@ services:
     restart: always
 
 ```
+
+---
+
+https://blog.codeship.com/orchestrate-containers-for-development-with-docker-compose/
+
+https://takacsmark.com/docker-compose-tutorial-beginners-by-example-basics/
