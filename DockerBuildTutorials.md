@@ -154,7 +154,7 @@ ok，经过如上步骤的操作尝试，会发现虽然服务已运行，但是
 
 但是，别忘了 `docker compose` 容器编排，它将为你解决余下的事情，请见：
 
-[容器编排](https://github.com/ErikJiang/market_monitor/wiki/ComposeTutorials)
+[Compose 容器编排部署](https://github.com/ErikJiang/market_monitor/wiki/ComposeDeployTutorials)
 
 ---
 
