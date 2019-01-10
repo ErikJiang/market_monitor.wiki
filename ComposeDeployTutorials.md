@@ -4,7 +4,7 @@
 
 嗯，有点狠 ...
 
-前一篇，已经对应用服务本身进行了容器化，见：[]()
+前一篇，已经对应用服务本身进行了容器化，见：[构建应用服务docker镜像](https://github.com/ErikJiang/market_monitor/wiki/DockerBuildTutorials)
 
 这一篇，来讲讲 Docker Compose 编排技术实现 MySQL、Redis 的容器化操作；
 
@@ -16,8 +16,6 @@ services:
   mysql:
     image: mysql:8.0.13
     container_name: mysql
-    # ports:
-    #   - "3306:3306"
     restart: always
     volumes:
       - ./mysql/conf/conf.d:/etc/mysql/conf.d
@@ -34,8 +32,6 @@ services:
     image: redis:4.0.12
     container_name: redis
     command: redis-server /usr/local/etc/redis/redis.conf
-    # ports:
-    #   - "6379:6379"
     volumes:
       - ./redis/data:/data
       - ./redis/conf/redis.conf:/usr/local/etc/redis/redis.conf
