@@ -10,7 +10,7 @@
 
 大致过程，
 我们会在第一个镜像中安装运行所需的依赖、创建用户、将源码编译为可执行文件等，
-然后再将运行所需的所有文件拷贝至第二个镜像中，然后以第二个镜像作为最终的容器运行镜像；
+然后再将运行所需的所有文件拷贝至第二个镜像中，第二个镜像最终会作为容器的运行镜像；
 
 #### 为什么不直接用一个镜像完成所有操作？
 ``` bash
@@ -19,22 +19,27 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 monitor             latest              3cce1a5a8514        12 minutes ago      34.6MB
 golang              1.11.1-alpine       95ec94706ff6        3 months ago        310MB
 ```
-如上就可以说明问题，`monitor`是最终生成的镜像，而`golang`是用于编译源码的基础镜像，如果采用`golang-alpine`作为基础镜像，再加上源码及依赖包文件，总大小可能会在500MB左右，这对于运维部署是不能接受的；而`scratch`能够很好的控制镜像大小，它本身即是一个精简的最小镜像，再加上golang编译过程中的优化，最终镜像尺寸会很小；
+如上就可以说明问题，`monitor`是采用`scratch`最终生成的镜像，而`golang-1.11.1-alpine`是用于编译源码的基础镜像，如果采用`golang-alpine`作为基础镜像，再加上源码及依赖包文件，总大小可能会在500MB左右，这对于运维部署是不能接受的；而[`scratch`](https://hub.docker.com/_/scratch/)能够很好的控制镜像大小，它本身即是一个精简的最小镜像，再加上golang编译过程中的优化，最终镜像尺寸会很小；
 
 
-#### 处理构建过程依赖包问题
-一开始是采用`go mod download`的方式，在镜像环境中下载依赖包以满足构建编译，但是没走通，故转而尝试`vendor`的方式；
-也就是说我们会首先将所有依赖包存入项目根目录的`vendor/`下，然后连同项目源码一起拷贝至编译镜像环境，再进行编译操作；
+#### 处理构建过程的依赖包问题
+本来一开始是打算采用`go mod download`的方式，在镜像环境中下载依赖包以满足构建编译，但是没走通，故转而尝试`vendor`的方式；
+也就是说我们会首先将所有依赖包存入项目根目录的`vendor/`下，然后连同项目源码一起拷贝至源码编译镜像环境，再进行编译操作；
 
-我们这里采用`vendor`的方式解决依赖包的问题
-之前使用`go mod download`始终存在问题且下载速度不理想，故暂时放弃，择日再研究原因；
+首先，要保证你曾成功执行过`go build`或`go run main.go`操作，只有这样，才能迅速将依赖包的缓存文件汇总到`vendor/`目录下；
 
-采用`vendor/`的话，我们需要首先生成对应的依赖，使用命令：`go mod vendor`；
+当然，你要去执行`go mod vendor`，它才会生成`vendor/`目录；
 
-其次，在执行编译时，需要添加`GOFLAGS=-mod=vendor`，来指定在编译时需要强制查看`vendor/`目录；
+然后，需要在`dockerfile`的golang编译命令前添加环境变量，指定依赖从`vendor/`目录读取；
+``` dockerfile
+ENV GOFLAGS=-mod=vendor
+```
+如此，依赖问题就解决了；
+
 
 最后，dockerfile内容：
 ``` dockerfile
+
 ############################
 # STEP 1 构建可执行文件
 ############################
@@ -45,12 +50,17 @@ ARG GO_VERSION=1.11.1
 # 指定构建环境
 FROM golang:${GO_VERSION}-alpine AS builder
 
+
+# ca-certificates is required to call HTTPS endpoints.
+# tzdata is required to time zone info.
+RUN apk update && apk upgrade && apk add --no-cache ca-certificates tzdata && update-ca-certificates
+
 # 创建用户 appuser
 RUN adduser -D -g '' appuser
 
 # 复制源码并指定工作目录
 RUN mkdir -p /src/myapp
-COPY . /src/myapp
+COPY ./src/ /src/myapp
 WORKDIR /src/myapp
 
 # 为 go build 设置环境变量:
@@ -72,6 +82,12 @@ FROM scratch AS final
 
 # 设置系统语言
 ENV LANG en_US.UTF-8
+
+# 从 builder 中导入时区信息
+COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+
+# 从 builder 中导入证书
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 # 从 builder 中导入用户及组相关文件
 COPY --from=builder /etc/passwd /etc/passwd
