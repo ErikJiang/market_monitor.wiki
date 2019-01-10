@@ -1,52 +1,4 @@
-### docker 部署
-
-#### 1. mysql docker 安装运行操作
-
-
-mysql 镜像（版本：v8.0.13 MySQL Community Server）
-
-拉取镜像
-``` bash
-$ docker pull mysql
-```
-
-创建并运行mysql容器
-
-这里采用本地磁盘挂载日志、配置、数据，故需要先创建对应挂在目录，（我的环境为windows10）：
-* D:/mysql/conf
-* D:/mysql/logs
-* D:/mysql/data
-
-``` bash
-docker run --name mysql -v D:/mysql/conf:/etc/mysql/conf.d -v D:/mysql/logs:/logs -v D:/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql
-```
-
-##### 进入容器
-``` bash
-docker exec -it mysql bash
-```
-
-##### 登录mysql
-``` bash
-mysql -u root -p
-```
-``` sql
-ALTER USER 'root'@'localhost' IDENTIFIED BY '123456';
-```
-##### 添加远程登录用户
-``` sql
-CREATE USER 'test'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
-GRANT ALL PRIVILEGES ON *.* TO 'test'@'%';
-```
-
-// todo
-
-* [customize your mysql database in docker](https://medium.com/@lvthillo/customize-your-mysql-database-in-docker-723ffd59d8fb)
-
-#### 2. redis docker 安装运行操作
-
-#### 3. 项目 docker 部署实践操作
-
+### 构建应用服务 docker 镜像
 
 我们这里采用`vendor`的方式解决依赖包的问题，之前使用`go mod download`始终存在问题且下载速度不理想，故暂时放弃，择日再研究原因；
 
@@ -136,7 +88,5 @@ docker run -p 8000:8000 monitor -d monitor
 // todo
 
 ---
-
-* [customize your mysql database in docker](https://medium.com/@lvthillo/customize-your-mysql-database-in-docker-723ffd59d8fb)
 
 * [create the smallest and secured golang docker image based on scratch](https://medium.com/@chemidy/create-the-smallest-and-secured-golang-docker-image-based-on-scratch-4752223b7324)
