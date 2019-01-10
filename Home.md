@@ -21,8 +21,8 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [如何使服务平滑重启](https://github.com/JiangInk/market_monitor/wiki/LiveReloadTutorials)
 * [构建应用服务 docker 镜像 todo ](https://github.com/JiangInk/market_monitor/wiki/DockerBuildTutorials)
 * [Compose 容器编排部署 todo ](https://github.com/JiangInk/market_monitor/wiki/ComposeDeployTutorials)
-拓展：
 
+拓展：
 * [Windows包管理器Chocolatey介绍 todo ](https://chocolatey.org/install)
 
 功能点：
