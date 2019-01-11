@@ -26,10 +26,22 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [Docker Compose 容器编排部署](https://github.com/JiangInk/market_monitor/wiki/ComposeDeployTutorials)
 
 功能点：
+
 1. 常规的用户注册、登录、登出、身份验证等功能
 2. 监测市场源选择（用于选择支持监测的交易所，开始仅支持监测 gate.io ）
 3. 监测策略设置管理（用于设置监测的具体要求，开始仅支持走势大小值预警）
 4. 监测信息通知（在监测策略被触发后，用于通知用户，开始仅支持邮件通知）
+
+本项目用到的依赖：
+
+* web framework: [gin](https://github.com/gin-gonic/gin)
+* redis: [redigo](https://github.com/gomodule/redigo)
+* mysql: [gorm](https://github.com/jinzhu/gorm)
+* logger: [zerolog](https://github.com/rs/zerolog)
+* scheduler: [cron](https://github.com/robfig/cron)
+* config: [viper](https://github.com/spf13/viper)
+* json web token: [jwt-go](https://github.com/dgrijalva/jwt-go)
+* swagger docs: [swaggo](https://github.com/swaggo/gin-swagger)
 
 ---
 
