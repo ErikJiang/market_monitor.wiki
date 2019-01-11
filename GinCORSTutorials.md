@@ -46,5 +46,5 @@ func main() {
 ```
 
 项目中的具体使用及配置请参照：
-* [router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
-* [config.yaml](https://github.com/JiangInk/market_monitor/blob/master/config/config.yaml)
+* [router.go](https://github.com/ErikJiang/market_monitor/blob/master/app/src/router/router.go)
+* [config.yaml](https://github.com/ErikJiang/market_monitor/blob/master/app/src/config/config.yaml)
