@@ -8,7 +8,8 @@
 
 这一篇，来讲讲 Docker Compose 编排技术实现 MySQL、Redis 的容器化操作；
 
-docker-compose.yaml
+
+docker-compose.yaml 如下所示：
 ``` yaml
 
 version: "3"
@@ -48,6 +49,55 @@ services:
     restart: always
 
 ```
+
+通过以后台的方式构建容器服务：
+``` bash
+docker-compose up -d
+```
+当然，也可以使用如下命令：
+``` bash
+docker-compose build && docker-compose run -d
+```
+`docker-compose up -d` 是后者的简写命令
+
+重新启动已经停止的容器服务：
+``` bash
+docker-compose up --no-recreate
+```
+
+docker compose 的命令与 docker 类似：
+``` bash
+Commands:
+  build              Build or rebuild services
+  bundle             Generate a Docker bundle from the Compose file
+  config             Validate and view the Compose file
+  create             Create services
+  down               Stop and remove containers, networks, images, and volumes
+  events             Receive real time events from containers
+  exec               Execute a command in a running container
+  help               Get help on a command
+  images             List images
+  kill               Kill containers
+  logs               View output from containers
+  pause              Pause services
+  port               Print the public port for a port binding
+  ps                 List containers
+  pull               Pull service images
+  push               Push service images
+  restart            Restart services
+  rm                 Remove stopped containers
+  run                Run a one-off command
+  scale              Set number of containers for a service
+  start              Start services
+  stop               Stop services
+  top                Display the running processes
+  unpause            Unpause services
+  up                 Create and start containers
+```
+但区别在于，docker-compose 的命令作用于yaml编排配置文件中定义的整个多容器体系结构，而 docker 仅仅作用于单个容器；
+
+
+
 
 ---
 
