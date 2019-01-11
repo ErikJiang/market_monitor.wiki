@@ -1,4 +1,6 @@
-## 如何做到服务平滑重启
+### 如何做到服务平滑重启
+
+寻找了一些解决方案：
 
 * [realize](https://github.com/oxequa/realize) 
 
@@ -8,7 +10,7 @@
 
 * [fresh](https://github.com/gravityblast/fresh)
 
-以上的很久没人维护了，realize 情况看起来要好些，呃，但是其使用说明及配置难懂让人诟病 ...
+如上的这些方案很久没人维护了，realize 情况看起来要好些，呃，但是 realize 使用说明及配置难懂，让人诟病 ...
 
 * [Gracefully Restarting a Go Program Without Downtime](https://gravitational.com/blog/golang-ssh-bastion-graceful-restarts/)
 
@@ -65,3 +67,5 @@ func main() {
 	log.Println("Server exiting")
 }
 ```
+
+最后是重点，本项目中，服务的热更新平滑重启暂未实现，为什么？ 懒 ...
