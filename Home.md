@@ -8,17 +8,17 @@ Welcome to the market_monitor wiki!
 > 3. 当触发用户的预警设置时，服务将自动发送提醒邮件通知用户；
 
 ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
-* [基于`go mod`的项目包管理](https://github.com/JiangInk/market_monitor/wiki/GoModTutorials)
-* [`Gin`框架的基本开发](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
-* [`Gin` 服务跨域问题的处理](https://github.com/JiangInk/market_monitor/wiki/GinCORSTutorials)
-* [基于`JWT`注册、登录等验证流程](https://github.com/JiangInk/market_monitor/wiki/JwtTutorials)
-* [数据库`MySQL ORM`的基本使用](https://github.com/JiangInk/market_monitor/wiki/GORMTutorials)
-* [缓存数据库`Redis`的基本使用](https://github.com/JiangInk/market_monitor/wiki/RedisTutorials)
+* [基于 Go Mod 的项目包管理](https://github.com/JiangInk/market_monitor/wiki/GoModTutorials)
+* [Gin 框架的基本开发](https://github.com/JiangInk/market_monitor/wiki/GoGinTutorials)
+* [Gin 服务跨域问题的处理](https://github.com/JiangInk/market_monitor/wiki/GinCORSTutorials)
+* [基于 JWT 注册、登录等验证流程](https://github.com/JiangInk/market_monitor/wiki/JwtTutorials)
+* [数据库 MySQL ORM 的基本使用](https://github.com/JiangInk/market_monitor/wiki/GORMTutorials)
+* [缓存数据库 Redis 的基本使用](https://github.com/JiangInk/market_monitor/wiki/RedisTutorials)
 * [为项目工程添加配置文件](https://github.com/JiangInk/market_monitor/wiki/ConfigTutorials)
 * [在项目中添加日志](https://github.com/JiangInk/market_monitor/wiki/LoggerTutorials)
-* [基于`cron`的`Scheduler`定时任务](https://github.com/JiangInk/market_monitor/wiki/CronTutorials)
-* [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
-* [如何使服务平滑重启](https://github.com/JiangInk/market_monitor/wiki/LiveReloadTutorials)
+* [基于 Cron 的 Scheduler 定时任务](https://github.com/JiangInk/market_monitor/wiki/CronTutorials)
+* [如何为编写的 API 添加 Swagger 接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
+* [如何使应用服务平滑重启](https://github.com/JiangInk/market_monitor/wiki/LiveReloadTutorials)
 * [构建应用服务 docker 镜像](https://github.com/JiangInk/market_monitor/wiki/DockerBuildTutorials)
 * [Docker Compose 容器编排部署](https://github.com/JiangInk/market_monitor/wiki/ComposeDeployTutorials)
 
