@@ -50,4 +50,4 @@ Day of week  | Yes        | 0-6 or SUN-SAT  | * / , - ?
 ```
 
 * 具体文档见: [cron docs](https://godoc.org/github.com/robfig/cron)
-* 代码见: [schedule/](https://github.com/JiangInk/market_monitor/tree/master/schedule)
+* 代码见: [schedule/](https://github.com/ErikJiang/market_monitor/blob/master/app/src/schedule)
