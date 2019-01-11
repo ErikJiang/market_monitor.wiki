@@ -14,7 +14,7 @@
 2. 在 docker-compose.yaml 中定义每个服务及服务间关联关系；
 3. 使用 docker compose 启动服务系统；
 
-#### 构建基础结构
+#### 构建目录结构
 
 这里展示的是本项目 docker compose 构建基础结构：
 ``` bash
