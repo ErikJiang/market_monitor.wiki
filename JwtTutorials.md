@@ -1,6 +1,6 @@
 ## 基于 JSON Web Token 的验证实现
 
-本项目`jwt`基于[`jwt-go`](github.com/dgrijalva/jwt-go) 实现，详细源码见：[`jwt.go`](https://github.com/JiangInk/market_monitor/blob/master/extend/jwt/jwt.go);
+本项目`jwt`基于[`jwt-go`](github.com/dgrijalva/jwt-go) 实现，详细源码见：[`jwt.go`](https://github.com/ErikJiang/market_monitor/blob/master/app/src/extend/jwt/jwt.go);
 
 ### 创建 Token
 ``` go
@@ -118,4 +118,4 @@ func JWTAuth() gin.HandlerFunc {
 
 ### 登录注销实现
 
-见项目控制器层：[`auth.go`](https://github.com/JiangInk/market_monitor/blob/master/controller/v1/auth.go)
+见项目控制器层：[`auth.go`](https://github.com/ErikJiang/market_monitor/blob/master/app/src/controller/v1/auth.go)
