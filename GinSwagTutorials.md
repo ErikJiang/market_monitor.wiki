@@ -92,7 +92,7 @@ func main() {
 注：下载会在go mod模式下执行go build时对相关缺失包进行统一下载安装；
 
 ##### 5. 访问 swagger 文档
-使用[`http://localhost:8000/swagger/index.html`](http://localhost:8000/swagger/index.html)来访问你所创建的文档内容；
+使用 `http://localhost:8000/swagger/index.html` 来访问你所创建的文档内容；
 
 
 
