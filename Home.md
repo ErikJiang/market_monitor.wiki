@@ -2,6 +2,8 @@ Welcome to the market_monitor wiki!
 
 ### market_monitor
 
+![](https://github.com/ErikJiang/market_monitor/blob/master/app/src/public/gopher.png)
+
 > 本项目见：[market_monitor](https://github.com/ErikJiang/market_monitor)
 
 这是一个初级 Gopher 练手的小项目，该项目功能简单，主要实现监测币市行情变化、达到预警效果的功能，大致的使用场景如下：
