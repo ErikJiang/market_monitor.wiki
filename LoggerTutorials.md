@@ -41,4 +41,4 @@ func Setup() {
 }
 ```
 
-完整代码：[logger.go](https://github.com/JiangInk/market_monitor/blob/master/extend/logger/logger.go)
+完整代码：[logger.go](https://github.com/ErikJiang/market_monitor/blob/master/app/src/extend/logger/logger.go)
