@@ -1,5 +1,7 @@
 ### 使用 docker compose 容器编排实现简易部署
 
+> 本项目见：[market_monitor](https://github.com/ErikJiang/market_monitor)
+
 要做到完全的容器化，不是简单地对应用服务本身进行容器化，还要对数据库服务、缓存服务、甚至反向代理服务开刀，让它们统统容器化；
 
 嗯，有点狠 ...
