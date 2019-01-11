@@ -172,7 +172,8 @@ nmcli dev show | grep 'IP4.DNS'
 然后重启docker服务；
 
 ---
+参考内容：
 
-https://blog.codeship.com/orchestrate-containers-for-development-with-docker-compose/
+* https://blog.codeship.com/orchestrate-containers-for-development-with-docker-compose/
 
-https://takacsmark.com/docker-compose-tutorial-beginners-by-example-basics/
+* https://takacsmark.com/docker-compose-tutorial-beginners-by-example-basics/
