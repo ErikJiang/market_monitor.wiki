@@ -8,6 +8,34 @@
 
 这一篇，来讲讲 Docker Compose 编排技术实现 MySQL、Redis 的容器化操作；
 
+#### docker compose 编写工作流程
+
+1. 在 dockerfile 中定义每个服务镜像；
+2. 在 docker-compose.yaml 中定义每个服务及服务间关联关系；
+3. 使用 docker compose 启动服务系统；
+
+#### 构建基础结构
+
+这里展示的是本项目 docker compose 构建基础结构：
+``` bash
+market_monitor/
+    ├─docker-compose.yaml   # compose 镜像服务构建文件
+    ├─app                   # monitor 应用服务
+    │  ├─src/               # 源码目录
+    │  └─dockerfile         # docker 镜像构建文件
+    ├─mysql                 # mysql 数据服务
+    │  ├─conf
+    │  │  ├─conf.d/         # 服务自定义配置（字符编码等）
+    │  │  └─init.d/         # 初始化SQL脚本（建库语句）及用户权限设置
+    │  ├─data/              # 数据文件挂载目录
+    │  └─logs/              # 日志目录
+    └─redis                 # redis 缓存服务
+        ├─conf/             # 缓存服务自定义配置(密码等)
+        └─data/             # 数据文件挂载目录
+```
+这里由于 mysql、redis 使用的是 DockerHub 上的现成镜像，故不需要编写 dockerfile，当然，如果你有其他定制化需求而现有镜像无法满足，也可以使用 dockerfile 从头构建；
+
+#### 编排配置
 
 docker-compose.yaml 如下所示：
 ``` yaml
@@ -50,6 +78,8 @@ services:
 
 ```
 
+#### 构建与运行
+
 通过以后台的方式构建容器服务：
 ``` bash
 docker-compose up -d
@@ -58,9 +88,21 @@ docker-compose up -d
 ``` bash
 docker-compose build && docker-compose run -d
 ```
-`docker-compose up -d` 是后者的简写命令
+`docker-compose up -d` 仅仅是后者命令的简写形式；
 
-重新启动已经停止的容器服务：
+使用 `docker-compose ps` 可以查看当前运行的容器服务：
+``` bash
+Name               Command               State           Ports
+-----------------------------------------------------------------------
+app     /monitor                         Up      0.0.0.0:8000->8000/tcp
+mysql   docker-entrypoint.sh mysqld      Up      3306/tcp, 33060/tcp
+redis   docker-entrypoint.sh redis ...   Up      6379/tcp
+```
+
+而 `docker-compose stop && docker-compose rm -v` 可以用于停止并删除所有容器；
+
+
+重新启动已经停止的容器服务，可以使用如下命令：
 ``` bash
 docker-compose up --no-recreate
 ```
