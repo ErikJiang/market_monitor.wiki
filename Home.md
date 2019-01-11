@@ -1,8 +1,7 @@
-Welcome to the market_monitor wiki!
-
-### market_monitor
 
 ![](https://github.com/ErikJiang/market_monitor/blob/master/app/src/public/gopher.png)
+
+### Hi guys!
 
 > 本项目见：[market_monitor](https://github.com/ErikJiang/market_monitor)
 
