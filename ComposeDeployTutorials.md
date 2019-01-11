@@ -33,7 +33,7 @@ market_monitor/
         ├─conf/             # 缓存服务自定义配置(密码等)
         └─data/             # 数据文件挂载目录
 ```
-这里由于 mysql、redis 使用的是 DockerHub 上的现成镜像，故不需要编写 dockerfile，当然，如果你有其他定制化需求而现有镜像无法满足，也可以使用 dockerfile 从头构建；
+这里由于 mysql、redis 使用的是 DockerHub 上的现成镜像，故不需要编写 dockerfile，当然，如果你有其他定制化需求而现有镜像无法满足，也可以选择使用 dockerfile 从头构建；
 
 #### 编排配置
 
@@ -102,7 +102,7 @@ redis   docker-entrypoint.sh redis ...   Up      6379/tcp
 而 `docker-compose stop && docker-compose rm -v` 可以用于停止并删除所有容器；
 
 
-重新启动已经停止的容器服务，可以使用如下命令：
+还有，重新启动已经停止的容器服务，可以使用如下命令：
 ``` bash
 docker-compose up --no-recreate
 ```
