@@ -1,22 +1,18 @@
-## Gin 框架开发说明
+## Gin 框架开发简述
 
 ### 项目目录
 
-如下是本项目大致的一个工程目录，基本按照 `MVC` 方式组织项目代码：
+本项目大致的目录结构如下，基本按照 `MVC` 方式组织代码：
 
 ``` bash
 D:.
-│  .gitignore
 │  go.mod
 │  go.sum
-│  LICENSE
 │  main.go
-│  README.md
 ├─config # 配置相关
-│      config.yaml
-│      default.conf.go
+│    └─ config.yaml
 ├─controller # 控制器层接口代码
-│  └─v1
+│  └─ v1/
 ├─docs # swagger 文档生成内容
 │  │  docs.go
 │  └─swagger
@@ -73,7 +69,7 @@ func main() {
     router.Run(":8000")
 }
 ```
-本项目路由见：[router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
+本项目路由见：[router.go](https://github.com/ErikJiang/market_monitor/blob/master/app/src/router/router.go)
 
 ### 如何编写中间件？
 编写一个中间件的大体结构如下：
@@ -109,9 +105,9 @@ func main() {
     router.Run(":8000")
 }
 ```
-本项目中间件见：[middleware](https://github.com/JiangInk/market_monitor/tree/master/middleware)
+本项目中间件见：[middleware](https://github.com/ErikJiang/market_monitor/tree/master/app/src/middleware)
 
-中间件调用处见路由：[router.go](https://github.com/JiangInk/market_monitor/blob/master/router/router.go)
+中间件调用处见路由：[router.go](https://github.com/ErikJiang/market_monitor/blob/master/app/src/router/router.go)
 
 ### 不同类型请求参数怎么处理？
 * `Path`参数
@@ -216,7 +212,7 @@ Gin 默认使用 `go-playground/validator` 的 v8 版本进行验证处理，同
 
 具体如何实现模型绑定及验证请看: [Model binding and validation](https://github.com/gin-gonic/gin#model-binding-and-validation)
 
-项目中`validator`验证请参考控制器层：[task.go](https://github.com/JiangInk/market_monitor/blob/master/controller/v1/task.go)
+项目中`validator`验证请参考控制器层：[task.go](https://github.com/ErikJiang/market_monitor/blob/master/app/src/controller/v1/task.go)
 
 ---
 未完待续 ...
