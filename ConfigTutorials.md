@@ -75,5 +75,5 @@ func Setup() {
 }
 ```
 
-* 配置文件见：[`config.yaml`](https://github.com/JiangInk/market_monitor/blob/master/config/config.yaml)
-* 配置解析代码见：[`default.conf.go`](https://github.com/JiangInk/market_monitor/blob/master/config/default.conf.go)
+* 配置文件见：[`config.yaml`](https://github.com/ErikJiang/market_monitor/blob/master/app/src/config/config.yaml)
+* 配置解析代码见：[`conf.go`](https://github.com/ErikJiang/market_monitor/blob/master/app/src/extend/conf/conf.go)
