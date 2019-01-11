@@ -20,7 +20,7 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 * [如何为编写的`API`添加`Swagger`接口文档](https://github.com/JiangInk/market_monitor/wiki/GinSwagTutorials)
 * [如何使服务平滑重启](https://github.com/JiangInk/market_monitor/wiki/LiveReloadTutorials)
 * [构建应用服务 docker 镜像](https://github.com/JiangInk/market_monitor/wiki/DockerBuildTutorials)
-* [Compose 容器编排部署 todo ](https://github.com/JiangInk/market_monitor/wiki/ComposeDeployTutorials)
+* [Docker Compose 容器编排部署](https://github.com/JiangInk/market_monitor/wiki/ComposeDeployTutorials)
 
 拓展：
 * [Windows包管理器Chocolatey介绍 todo ](https://chocolatey.org/install)
@@ -31,10 +31,5 @@ ok, 就是酱紫，简明的功能，通过这个小项目你能学到：
 3. 监测策略设置管理（用于设置监测的具体要求，开始仅支持走势大小值预警）
 4. 监测信息通知（在监测策略被触发后，用于通知用户，开始仅支持邮件通知）
 
-进展情况：
-
-* 项目总体业务逻辑初步编写完成，代码待调整优化；
-* todo 项目相关说明文档初步编写中 ...
-* todo 项目在`docker`下的运维部署相关内容尝试中 ...
 
 
