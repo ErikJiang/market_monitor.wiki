@@ -8,7 +8,7 @@
 
 这一篇，来讲讲 Docker Compose 编排技术实现 MySQL、Redis 的容器化操作；
 
-#### docker compose 编写工作流程
+#### Docker Compose 编写工作流程
 
 1. 在 dockerfile 中定义每个服务镜像；
 2. 在 docker-compose.yaml 中定义每个服务及服务间关联关系；
