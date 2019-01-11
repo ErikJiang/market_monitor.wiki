@@ -101,6 +101,9 @@ redis   docker-entrypoint.sh redis ...   Up      6379/tcp
 
 而 `docker-compose stop && docker-compose rm -v` 可以用于停止并删除所有容器；
 
+查看日志: `docker-compose logs`
+
+查看容器中的进程: `docker-compose top`
 
 还有，重新启动已经停止的容器服务，可以使用如下命令：
 ``` bash
