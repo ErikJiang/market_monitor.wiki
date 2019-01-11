@@ -51,6 +51,33 @@ services:
 
 ---
 
+##### 问题1：
+``` 
+ERROR: http://dl-cdn.alpinelinux.org/alpine/v3.8/main: temporary error (try again later)
+WARNING: Ignoring APKINDEX.adfa7ceb.tar.gz: No such file or directory
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.8/community/x86_64/APKINDEX.tar.gz
+2 errors; 14 distinct packages available
+ERROR: http://dl-cdn.alpinelinux.org/alpine/v3.8/community: temporary error (try again later)
+WARNING: Ignoring APKINDEX.efaa1f73.tar.gz: No such file or directory
+ERROR: Service 'app' failed to build: The command '/bin/sh -c apk update && apk upgrade && apk add --no-cache ca-certificates tzdata && update-ca-certificates' returned a non-zero code: 2
+```
+处理：
+1. 使用如下命令获取DNS IP:
+``` bash
+nmcli dev show | grep 'IP4.DNS'
+```
+假如 DNS IP 为：192.168.0.1
+
+编辑 deamon.json,加入dns属性：
+```
+{
+"dns": ["192.168.0.1", "8.8.8.8"]
+}
+```
+然后重启docker服务；
+
+---
+
 https://blog.codeship.com/orchestrate-containers-for-development-with-docker-compose/
 
 https://takacsmark.com/docker-compose-tutorial-beginners-by-example-basics/
