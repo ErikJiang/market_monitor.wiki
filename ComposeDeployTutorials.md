@@ -173,6 +173,14 @@ nmcli dev show | grep 'IP4.DNS'
 ```
 然后重启docker服务；
 
+
+##### 问题2：
+``` bash
+[ERROR] [MY-010457] [Server] --initialize specified but the data directory has files in it. Aborting.
+[ERROR] [MY-013236] [Server] Newly created data directory /var/lib/mysql/ is unusable. You can safely remove it.
+[ERROR] [MY-010119] [Server] Aborting
+```
+
 ---
 参考内容：
 
