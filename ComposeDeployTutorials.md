@@ -182,6 +182,8 @@ nmcli dev show | grep 'IP4.DNS'
 ```
 这里要求 /var/lib/mysql 的映射目录 ./mysql/data 必须是一个空目录，
 不能包含任何文件，包括README.md文件，好吧，如果 ./mysql/data/ 目录下有文件，请删除它~
+
+
 ---
 参考内容：
 
