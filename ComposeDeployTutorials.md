@@ -185,10 +185,23 @@ nmcli dev show | grep 'IP4.DNS'
 
 ##### 问题3：
 
-// todo
-mysql connect refused
+有时候 compose 构建完成后，查看 app 服务日志: `docker logs m_app`, 发现 mysql 连接报错：
+``` bash
+mysql connect error dial tcp xx.xx.xx.xx:3306: connect: connection refused
+```
+这是由于当 app 正常服务启动时，此时 mysql 服务运行滞后引起，关于这个启动顺序的问题，官网给出解决方案：
 
-https://docs.docker.com/compose/startup-order/
+* https://docs.docker.com/compose/startup-order/
+
+大概意思是，在构建运行前，执行一个依赖服务运行状态检测脚本，检测数据库服务是否已经启动，
+
+若未启动，则延时等待依赖的服务都正常启动后，在启动最后的主服务程序；
+
+但是这个方案，在 scratch 最小镜像中走不通，由于该检测脚本需要在 scratch 环境中运行，
+而脚本中的 shell 命令在 scratch 环境中并未提供，故脚本最终无法运行；
+
+最后还得需要在 go 程序中，去实现 mysql 的自动重连功能；
+
 ---
 参考内容：
 
