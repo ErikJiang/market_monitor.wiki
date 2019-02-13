@@ -1,4 +1,4 @@
-### hi guys!
+### Hi guys!
 
 ![](https://github.com/ErikJiang/market_monitor/blob/master/app/src/public/gopher.png)
 
